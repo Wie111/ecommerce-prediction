@@ -1,4 +1,9 @@
 # Interim Report
+## Project Overview
+
+This solo project explores whether past purchases can help predict if a customer will buy again within 30 days and which product categories they might buy next. These predictions could help an online store decide when to reach out and which categories to recommend.
+
+My original proposal compares two e-commerce datasets. I’m starting with Olist to build and test the workflow on one dataset before applying it to the second.
 
 ## Data
 

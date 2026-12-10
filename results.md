@@ -36,3 +36,23 @@ The same five categories were recommended to every shopper. Across all
 
 The second dataset, extra model comparisons, personalized recommendations,
 and the Streamlit dashboard are pending.
+
+## Repurchase Cutoff Experiment
+
+I trained a logistic regression model on the May 1 snapshot. I compared
+score cutoffs on the June 1 validation snapshot and selected the one
+with the highest F1 score. I then applied the default cutoff and the
+June-tuned cutoff to the same July 1 test shoppers using the same model.
+
+| July test metric | Default cutoff (0.50) | June-tuned cutoff (0.617927) |
+| --- | ---: | ---: |
+| Precision | 0.42% | 1.30% |
+| Recall | 45.90% | 9.84% |
+| F1 | 0.0083 | 0.0229 |
+| Repeat buyers caught | 28 of 61 | 6 of 61 |
+| False alarms | 6,653 | 456 |
+
+The tuned cutoff reduced false alarms by about 93%, but it also caught
+22 fewer repeat buyers. Only 6 of the 462 shoppers flagged at the tuned
+cutoff bought again. The higher cutoff made the model more selective,
+but its precision was still low.

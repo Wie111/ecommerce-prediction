@@ -56,3 +56,18 @@ The tuned cutoff reduced false alarms by about 93%, but it also caught
 22 fewer repeat buyers. Only 6 of the 462 shoppers flagged at the tuned
 cutoff bought again. The higher cutoff made the model more selective,
 but its precision was still low.
+
+## Personalized Category Recommendations version #2 
+
+I compared the shared top-five list with a personalized list for the
+same 61 July repeat buyers. The personalized method ranked categories
+each shopper bought in the previous 90 days and filled remaining slots
+with popular categories from before July 1.
+
+| Method | Shoppers | Precision@5 | Recall@5 |
+| --- | ---: | ---: | ---: |
+| Shared top five | 61 | 10.49% | 51.64% |
+| Personalized top five | 61 | 13.11% | 64.75% |
+
+Personalization improved Precision@5 by 2.62 percentage points and
+Recall@5 by 13.11 percentage points in this July evaluation.

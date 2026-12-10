@@ -1,4 +1,4 @@
-CREATE TABLE ${month}_snapshot AS
+CREATE TABLE june_snapshot AS
 WITH order_totals AS (
     SELECT order_id, SUM(CAST(price AS REAL)) AS item_total
     FROM order_items
@@ -27,9 +27,9 @@ WHERE o.order_purchase_timestamp >= date('2018-06-01', '-90 days')
 GROUP BY c.customer_unique_id, r.customer_unique_id;
 
 SELECT COUNT(*) AS shoppers, SUM(repurchased) AS repeat_buyers
-FROM ${month}_snapshot;
+FROM june_snapshot;
 
-CREATE TABLE ${month}_snapshot AS
+CREATE TABLE july_snapshot AS
 WITH order_totals AS (
     SELECT order_id, SUM(CAST(price AS REAL)) AS item_total
     FROM order_items
@@ -58,4 +58,4 @@ WHERE o.order_purchase_timestamp >= date('2018-07-01', '-90 days')
 GROUP BY c.customer_unique_id, r.customer_unique_id;
 
 SELECT COUNT(*) AS shoppers, SUM(repurchased) AS repeat_buyers
-FROM ${month}_snapshot;
+FROM july_snapshot;

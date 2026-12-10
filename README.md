@@ -22,3 +22,23 @@ The recommendation baseline ranks categories using orders before July 1
 and checks the list against purchases by July repeat buyers.
 
 See [results.md](results.md) for the recorded outputs and limitations.
+
+## Data checks and follow-up experiments
+
+After creating the database and snapshots above, run these from the repository folder.
+Replace `olist.db` with the database path if it is located elsewhere.
+
+    sqlite3 -header -column -readonly olist.db < audit_data.sql
+    sqlite3 -header -column -readonly olist.db < evaluate_personalized_recommendations.sql
+    .venv/bin/python tune_middle_ground.py olist.db
+    .venv/bin/python evaluate_single_category.py olist.db
+
+To regenerate the exploratory charts, install Matplotlib in the same environment
+and run the plotting script:
+
+    .venv/bin/python -m pip install matplotlib==3.10.8
+    .venv/bin/python plot_eda.py olist.db
+
+The charts use all order statuses, matching the existing experiment scope. The
+first shows monthly order volume. The second counts orders per unique shopper
+over the full dataset.

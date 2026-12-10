@@ -71,3 +71,15 @@ with popular categories from before July 1.
 
 Personalization improved Precision@5 by 2.62 percentage points and
 Recall@5 by 13.11 percentage points in this July evaluation.
+
+### Middle-ground cutoff
+
+I selected the cutoff with the highest June validation precision among
+cutoffs with at least 30% June recall. The selected cutoff was 0.554752.
+On July, it achieved 0.50% precision, 32.79% recall, and an F1 of 0.0099.
+It caught 20 of 61 repeat buyers and produced 3,977 false alarms.
+
+Compared with the default cutoff, this rule avoided 2,676 false alarms
+and caught 8 fewer repeat buyers. Compared with the higher cutoff, it
+caught 14 more repeat buyers but produced more false alarms. July had
+already been examined, so this is a follow-up comparison.
